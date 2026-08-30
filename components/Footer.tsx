@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Twitter, Mail, Heart, ArrowUp } from 'lucide-react'
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react'
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -21,140 +21,107 @@ const Footer = () => {
     { name: 'Projects', href: '#projects' },
     { name: 'Certifications', href: '#certifications' },
     { name: 'Contact', href: '#contact' },
-    { name: 'Resume', href: '#' }
+    { name: 'Resume', href: 'https://drive.google.com/drive/folders/1VY-8dba8Kh5DiGBL21GNCKn1_ZeIC3CC?usp=sharing' }
   ]
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/nugecakep', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-anugrah-612051268?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/muhmmdanugrah', label: 'LinkedIn' },
     { icon: Mail, href: 'mailto:muhmmdanugrahh@gmail.com', label: 'Email' },
-  ];
+  ]
 
   return (
-    <footer className="relative bg-cyber-secondary/40 border-t border-gray-700/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-4 gap-8">
-          {/* Brand Section */}
-          <div className="md:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-6"
-            >
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-cyber-accent/20 rounded-lg blur-md"></div>
-                  <div className="relative bg-cyber-secondary rounded-lg p-2">
-                    <div className="w-6 h-6 bg-cyber-accent rounded-sm"></div>
-                  </div>
-                </div>
-                <span className="font-mono font-bold text-xl text-cyber-accent">
-                  Muhammad Anugrah
-                </span>
+    <footer className="relative bg-[#030303] border-t border-white/10 text-zinc-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid md:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="md:col-span-6 space-y-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-9 h-9 rounded-xl bg-white text-black font-mono font-bold flex items-center justify-center text-sm shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                MA
               </div>
-              <p className="text-gray-300 max-w-md leading-relaxed">
-                Selamat datang di portofolio saya.
-              </p>
-            </motion.div>
-
+              <span className="font-bold text-lg tracking-wider text-white">
+                MUHAMMAD ANUGRAH
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed font-light">
+              AI Engineer & Full Stack Developer dedicated to crafting high-performance intelligent solutions, robust web platforms, and normalized database systems.
+            </p>
+            
             {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex space-x-4"
-            >
+            <div className="flex space-x-3 pt-2">
               {socialLinks.map((social, index) => (
-                <motion.a
+                <a
                   key={index}
                   href={social.href}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="p-2 bg-cyber-bg/50 border border-gray-700 rounded-lg text-gray-400 hover:text-cyber-accent hover:border-cyber-accent/30 transition-all duration-300"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 bg-white/[0.03] border border-white/10 rounded-xl text-zinc-400 hover:text-white hover:border-white/30 transition-all"
                   aria-label={social.label}
                 >
-                  <social.icon className="h-5 w-5" />
-                </motion.a>
+                  <social.icon className="h-4 w-4" />
+                </a>
               ))}
-            </motion.div>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+          {/* Quick Navigation */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-mono font-semibold text-white tracking-wider uppercase mb-4">
+              Navigation
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <motion.a
+                  <a
                     href={link.href}
-                    whileHover={{ x: 5 }}
-                    className="text-gray-400 hover:text-cyber-accent transition-colors duration-200 text-sm"
+                    className="text-zinc-400 hover:text-white transition-colors"
                   >
                     {link.name}
-                  </motion.a>
+                  </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Project Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <h3 className="text-lg font-semibold text-white mb-4">Portfolio</h3>
-            <ul className="space-y-2">
+          {/* Portfolio & Documents */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-mono font-semibold text-white tracking-wider uppercase mb-4">
+              Portfolio
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               {projectLinks.map((link, index) => (
                 <li key={index}>
-                  <motion.a
+                  <a
                     href={link.href}
-                    whileHover={{ x: 5 }}
-                    className="text-gray-400 hover:text-cyber-accent transition-colors duration-200 text-sm"
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 hover:text-white transition-colors"
                   >
                     {link.name}
-                  </motion.a>
+                  </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Removed Stay Updated, Get the latest insights, email input, and Subscribe button section as requested */}
-
-        {/* Bottom Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-8 pt-8 border-t border-gray-700/50 flex flex-col md:flex-row items-center justify-between"
-        >
-          <div className="flex items-center text-gray-400 text-sm mb-4 md:mb-0">
-            <span>© {currentYear} Made with</span>
-            <Heart className="h-4 w-4 text-cyber-accent mx-1" />
-            <span>by Muhammad Anugrah. All rights reserved.</span>
+        {/* Bottom Bar */}
+        <div className="mt-14 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+          <div>
+            © {currentYear} Muhammad Anugrah. All rights reserved.
           </div>
           
           {/* Back to Top */}
-          <motion.button
+          <button
             onClick={scrollToTop}
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center space-x-2 px-4 py-2 bg-cyber-secondary/50 border border-gray-700 rounded-lg text-gray-400 hover:text-cyber-accent hover:border-cyber-accent/30 transition-all duration-300"
+            className="flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 hover:border-white/30 text-zinc-400 hover:text-white transition-all cursor-pointer"
           >
-            <ArrowUp className="h-4 w-4" />
-            <span className="text-sm">Back to Top</span>
-          </motion.button>
-        </motion.div>
+            <span>Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
-
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-t from-cyber-bg/50 to-transparent pointer-events-none" />
     </footer>
   )
 }

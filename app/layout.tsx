@@ -1,26 +1,31 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Muhammad Anugrah Portfolio',
-  description: 'Personal portfolio website of Muhammad Anugrah.',
-  keywords: ['portfolio', 'web developer', 'personal website', 'projects', 'resume'],
+  metadataBase: new URL('https://muhammad-anugrah.dev'),
+  title: 'Muhammad Anugrah | AI Engineer & Full Stack Developer',
+  description: 'Portfolio of Muhammad Anugrah — AI Engineer, Full Stack Developer, Data Engineer, and System & Database Administrator.',
+  keywords: ['Muhammad Anugrah', 'AI Engineer', 'Full Stack Developer', 'Data Engineer', 'Database Engineer', 'Portfolio', 'Next.js'],
   authors: [{ name: 'Muhammad Anugrah' }],
   creator: 'Muhammad Anugrah',
   publisher: 'Muhammad Anugrah',
   openGraph: {
-    title: 'Muhammad Anugrah Portfolio',
-    description: 'Personal portfolio website of Muhammad Anugrah.',
+    title: 'Muhammad Anugrah | AI Engineer & Full Stack Developer',
+    description: 'Portfolio of Muhammad Anugrah — AI Engineer, Full Stack Developer, Data Engineer, and System & Database Administrator.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Muhammad Anugrah Portfolio',
-    description: 'Personal portfolio website of Muhammad Anugrah.',
+    title: 'Muhammad Anugrah | AI Engineer & Full Stack Developer',
+    description: 'Portfolio of Muhammad Anugrah — AI Engineer, Full Stack Developer, Data Engineer, and System & Database Administrator.',
   },
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function RootLayout({
@@ -34,9 +39,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="bg-cyber-bg text-white antialiased">
+      <body className="bg-[#050505] text-zinc-100 antialiased selection:bg-white selection:text-black">
         <div className="relative min-h-screen">
-          <div className="fixed inset-0 bg-cyber-grid bg-[size:50px_50px] opacity-20 pointer-events-none" />
+          <div className="fixed inset-0 bg-mono-grid bg-[size:40px_40px] opacity-40 pointer-events-none" />
           <div className="relative z-10">
             {children}
           </div>

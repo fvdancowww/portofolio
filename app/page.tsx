@@ -1,6 +1,5 @@
 'use client'
 
-import { Suspense } from 'react'
 import Navigation from '@/components/Navigation'
 import HeroSection from '@/components/HeroSection'
 import AboutSection from '@/components/AboutSection'
@@ -13,18 +12,16 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <main className="relative">
-      <Suspense fallback={<div className="min-h-screen bg-cyber-bg" />}>
-        <Navigation />
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <CertificationsSection />
-        <ContactSection />
-        <Footer />
-      </Suspense>
+    <main className="relative min-h-screen bg-[#050505]">
+      <Navigation />
+      <HeroSection />
+      <AboutSection />
+      <SkillsSection />
+      <ExperienceSection />
+      <ProjectsSection />
+      <CertificationsSection />
+      <ContactSection />
+      <Footer />
     </main>
   )
 } 

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Shield, Brain, Code, Award } from 'lucide-react'
+import { GraduationCap, Award, FolderGit2, CheckCircle2, MapPin, Calendar, BookOpen } from 'lucide-react'
 import ProfileImage from './ProfileImage'
 
 const AboutSection = () => {
@@ -11,96 +11,148 @@ const AboutSection = () => {
     threshold: 0.1,
   })
 
-  const stats = [
+  const highlights = [
     {
-      icon: Shield,
-      number: '50+',
-      label: 'Security Projects',
-      color: 'text-cyber-accent',
-      bgColor: 'bg-cyber-accent/10',
+      icon: GraduationCap,
+      value: '3.84 / 4.00',
+      label: 'GPA Score',
+      subtext: 'Institut Teknologi BJ Habibie',
     },
     {
-      icon: Brain,
-      number: '25+',
-      label: 'AI Models',
-      color: 'text-cyber-blue',
-      bgColor: 'bg-cyber-blue/10',
+      icon: FolderGit2,
+      value: '12+',
+      label: 'Engineered Projects',
+      subtext: 'AI, Full Stack & Systems',
     },
     {
-      icon: Code,
-      number: '100K+',
-      label: 'Lines of Code',
-      color: 'text-cyber-purple',
-      bgColor: 'bg-cyber-purple/10',
+      icon: CheckCircle2,
+      value: '25+',
+      label: 'Certifications',
+      subtext: 'Dicoding, Google, Fortinet',
     },
     {
       icon: Award,
-      number: '15+',
-      label: 'Certifications',
-      color: 'text-cyber-yellow',
-      bgColor: 'bg-cyber-yellow/10',
+      value: '8',
+      label: 'Awards & Honors',
+      subtext: 'National & Regional Competitions',
     },
   ]
 
   return (
-    <section id="about" className="py-20 bg-cyber-secondary/20">
+    <section id="about" className="py-24 relative bg-[#070707]">
+      {/* Decorative ambient boundary */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyber-accent to-cyber-blue mb-6">
-            About Me
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-zinc-400 text-xs font-mono mb-4">
+            <span>GET TO KNOW ME</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+            Professional Summary
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Professional portfolio showcasing expertise in technology and innovation
+          <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">
+            Bridging cutting-edge Artificial Intelligence with resilient Full-Stack architectures and reliable database systems.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Side - Profile Photo */}
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left Side - Profile Photo & Quick Info */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-5 flex flex-col items-center justify-center"
           >
             <ProfileImage size={320} />
+
+            {/* Education Badge Card under Profile */}
+            <div className="mt-8 w-full max-w-sm p-5 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
+              <div className="flex items-start space-x-3.5">
+                <div className="p-2.5 rounded-xl bg-white/10 text-white flex-shrink-0">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-white">Bachelor of Computer Science</h4>
+                  <p className="text-xs text-zinc-400 mt-0.5">Institut Teknologi Bacharuddin Jusuf Habibie</p>
+                  <div className="flex items-center space-x-3 mt-3 text-[11px] font-mono text-zinc-400">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3 h-3 text-zinc-400" />
+                      Sep 2022 - Apr 2026
+                    </span>
+                    <span>•</span>
+                    <span className="text-white font-medium">GPA: 3.84 / 4.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Right Side - Description */}
+          {/* Right Side - Detailed Narrative & Core Focus */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="lg:col-span-7 space-y-6"
           >
-            <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-r from-cyber-accent/20 to-cyber-blue/20 rounded-lg blur-lg opacity-50" />
-              <div className="relative bg-cyber-secondary/80 backdrop-blur-sm border border-cyber-accent/30 rounded-lg p-8 hover:border-cyber-blue/30 transition-all duration-300">
-                <h3 className="text-2xl font-bold text-cyber-accent mb-4">
-                  About Me
-                </h3>
-                <p className="text-gray-300 leading-relaxed mb-6">
-                  I am a passionate technology professional with expertise in innovative solutions and cutting-edge technologies. 
-                  My mission is to develop creative and efficient systems that solve real-world problems and drive digital transformation.
-                </p>
-                <p className="text-gray-300 leading-relaxed mb-6">
-                  With extensive experience in modern development practices, system architecture, and emerging technologies, 
-                  I specialize in creating scalable solutions that deliver exceptional user experiences and business value.
-                </p>
-                
-                {/* Personal Highlights */}
-                <div className="grid grid-cols-2 gap-4 mt-6">
-                  <div className="text-center p-3 bg-cyber-bg/30 rounded-lg border border-gray-700/30">
-                    <div className="text-2xl font-bold text-cyber-accent">5+</div>
-                    <div className="text-xs text-gray-400">Years Experience</div>
+            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-white/[0.02] rounded-full blur-3xl pointer-events-none" />
+              
+              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <span>Who I Am</span>
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 font-mono font-normal">
+                  Parepare, Indonesia
+                </span>
+              </h3>
+
+              <p className="text-zinc-300 leading-relaxed text-sm sm:text-base mb-4 font-light">
+                Computer Science graduate with a <strong className="text-white font-medium">GPA of 3.84/4.00</strong> and broad experience in <strong className="text-white font-medium">AI Engineering, Full-Stack Development, Data Engineering, and System & Database Administration</strong>.
+              </p>
+
+              <p className="text-zinc-400 leading-relaxed text-sm sm:text-base mb-6 font-light">
+                Skilled in developing software solutions, managing and processing data, designing and maintaining information systems, and implementing AI-based solutions. Strong analytical, problem-solving, communication, and teamwork abilities, with experience across academic, government, and technology-driven initiatives.
+              </p>
+
+              {/* Core Strengths Grid */}
+              <div className="grid sm:grid-cols-2 gap-3 pt-2">
+                <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="text-xs font-mono text-white font-semibold mb-1">
+                    AI & Machine Learning
                   </div>
-                  <div className="text-center p-3 bg-cyber-bg/30 rounded-lg border border-gray-700/30">
-                    <div className="text-2xl font-bold text-cyber-blue">50+</div>
-                    <div className="text-xs text-gray-400">Projects Completed</div>
+                  <div className="text-xs text-zinc-400">
+                    Computer Vision, NLP, BERTopic, TF-IDF, predictive risk modeling.
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="text-xs font-mono text-white font-semibold mb-1">
+                    Full-Stack Development
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    Laravel, Vue.js, Inertia.js, Next.js, React, Node.js, Tailwind CSS.
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="text-xs font-mono text-white font-semibold mb-1">
+                    Database Engineering
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    MySQL schema design, normalization, indexing, query optimization & migrations.
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="text-xs font-mono text-white font-semibold mb-1">
+                    Leadership & Teamwork
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    BEM President, HCEE Chairman, Lab Teaching Assistant, Project Lead.
                   </div>
                 </div>
               </div>
@@ -108,41 +160,33 @@ const AboutSection = () => {
           </motion.div>
         </div>
 
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
-        >
-          {stats.map((stat, index) => (
+        {/* Highlights / Stats Grid */}
+        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {highlights.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -5 }}
-              className="relative group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "50px" }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              whileHover={{ y: -4 }}
+              className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md text-center hover:border-white/25 transition-all duration-300 group"
             >
-              <div className={`absolute -inset-2 ${stat.bgColor} rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-              <div className="relative bg-cyber-secondary/80 backdrop-blur-sm border border-gray-700 rounded-xl p-6 text-center cyber-glow">
-                <div className="flex justify-center mb-4">
-                  <div className={`p-3 ${stat.bgColor} rounded-lg`}>
-                    <stat.icon className={`h-8 w-8 ${stat.color}`} />
-                  </div>
-                </div>
-                <div className={`text-3xl font-bold ${stat.color} mb-2`}>
-                  {stat.number}
-                </div>
-                <div className="text-gray-400 text-sm font-medium">
-                  {stat.label}
-                </div>
+              <div className="w-10 h-10 mx-auto mb-3 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                <item.icon className="w-5 h-5" />
+              </div>
+              <div className="text-2xl sm:text-3xl font-bold text-white mb-1 tracking-tight">
+                {item.value}
+              </div>
+              <div className="text-xs font-semibold text-zinc-300 mb-1">
+                {item.label}
+              </div>
+              <div className="text-[11px] text-zinc-500 font-mono">
+                {item.subtext}
               </div>
             </motion.div>
           ))}
-        </motion.div>
-
-        {/* Skills Preview */}
+        </div>
       </div>
     </section>
   )
