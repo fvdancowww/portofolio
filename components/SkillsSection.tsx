@@ -2,205 +2,185 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
-import { Code2, Database, Brain, ShieldCheck, Briefcase, Check } from 'lucide-react'
+import { Code2, Database, Brain, ShieldCheck, Briefcase } from 'lucide-react'
+import SpatialCard from './SpatialCard'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 const SkillsSection = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const [activeTab, setActiveTab] = useState<'all' | 'ai' | 'fullstack' | 'database' | 'security' | 'professional'>('all')
+  const { t } = useLanguage()
+  const [activeTab, setActiveTab] = useState<'all' | 'programming' | 'database' | 'ai' | 'security' | 'professional'>('all')
 
   const skillGroups = [
     {
+      id: 'programming',
+      icon: Code2,
+      title: t('Programming', 'Pemrograman'),
+      spanTwo: true,
+      items: [
+        'Python',
+        'PHP',
+        'SQL',
+        'Java',
+        'JavaScript',
+        'Laravel',
+        'Tailwind',
+        'Angular',
+        'Vue.js',
+        'Node.js',
+        'Golang',
+        'Flutter',
+        'Dart',
+        'CodeIgniter',
+        'REST API fundamentals',
+        'C++',
+        'C',
+        'Swift',
+        'Nuxt.js',
+        'Next.js',
+        'React.js',
+        'CI/CD',
+        'Docker',
+        'Object-Oriented Programming',
+        'Git',
+      ],
+    },
+    {
+      id: 'database',
+      icon: Database,
+      title: t('Database Engineer', 'Database Engineer'),
+      items: [
+        'MySQL',
+        t('Relational schema design', 'Desain skema relasional'),
+        'ERD',
+        t('Normalization', 'Normalisasi'),
+        'Indexing',
+        t('Query optimization', 'Optimasi kueri'),
+        t('Migrations', 'Migrasi basis data'),
+        t('Data integrity', 'Integritas data'),
+        t('Backup and recovery', 'Backup & pemulihan data'),
+      ],
+    },
+    {
       id: 'ai',
-      title: 'AI Engineering & Data Science',
       icon: Brain,
-      description: 'Machine Learning workflows, Natural Language Processing, Computer Vision & predictive modeling.',
-      skills: [
+      title: t('AI Engineer', 'AI Engineer'),
+      items: [
         'Machine Learning',
         'Deep Learning',
         'Computer Vision',
         'OCR',
         'RAG',
-        'LLM & NLP',
+        'LLM NLP',
         'Scikit-learn',
         'Pandas',
         'NumPy',
         'BERTopic',
         'TF-IDF',
-        'Classification & Clustering',
-        'Model Evaluation',
-        'Feature Engineering'
-      ]
-    },
-    {
-      id: 'fullstack',
-      title: 'Programming & Full-Stack Development',
-      icon: Code2,
-      description: 'Modern full-stack web engineering, reactive frontends, robust API services & microservices.',
-      skills: [
-        'Python',
-        'PHP',
-        'JavaScript / TypeScript',
-        'Java',
-        'Golang',
-        'Laravel',
-        'Vue.js',
-        'Inertia.js',
-        'Next.js',
-        'React.js',
-        'Node.js',
-        'Tailwind CSS',
-        'CodeIgniter',
-        'Angular',
-        'REST APIs',
-        'Docker',
-        'CI/CD',
-        'OOP Architecture',
-        'Git & GitHub'
-      ]
-    },
-    {
-      id: 'database',
-      title: 'Database Engineering & Administration',
-      icon: Database,
-      description: 'Relational data modeling, schema normalization, high-performance query optimization & reliability.',
-      skills: [
-        'MySQL',
-        'Relational Schema Design',
-        'ERD Modeling',
-        'Database Normalization',
-        'B-Tree Indexing',
-        'Query Optimization',
-        'Migrations & Seeders',
-        'Data Integrity & Constraints',
-        'Backup & Disaster Recovery',
-        'Transaction Management'
-      ]
+        t('Classification', 'Klasifikasi'),
+        t('Clustering', 'Klastering'),
+        t('Model evaluation', 'Evaluasi model'),
+      ],
     },
     {
       id: 'security',
-      title: 'Security & Infrastructure',
       icon: ShieldCheck,
-      description: 'Web application defense, penetration testing fundamentals, system hardening & Linux administration.',
-      skills: [
-        'Web Application Security',
-        'Penetration Testing Fundamentals',
-        'Network Defense Essentials',
-        'Linux System Administration',
-        'Identity & Access Control (RBAC)',
-        'Server Hardening & Monitoring'
-      ]
+      title: t('Security & Infrastructure', 'Keamanan & Infrastruktur'),
+      items: [
+        t('Web application security', 'Keamanan aplikasi web'),
+        t('Penetration testing fundamentals', 'Dasar penetration testing'),
+        t('Network defense', 'Pertahanan jaringan'),
+        t('Linux and system administration fundamentals', 'Dasar Linux & administrasi sistem'),
+      ],
     },
     {
       id: 'professional',
-      title: 'Professional & Collaborative Competencies',
       icon: Briefcase,
-      description: 'Engineering leadership, technical documentation, cross-functional stakeholder communication & project delivery.',
-      skills: [
-        'Technical Documentation',
-        'Stakeholder Coordination',
-        'Mentoring & Lab Instruction',
-        'Analytical Problem Solving',
-        'Agile Teamwork',
-        'Project Planning & Roadmapping',
-        'Microsoft Office & Digital Tools'
-      ]
-    }
+      title: t('Professional', 'Kompetensi Profesional'),
+      items: [
+        t('Technical documentation', 'Dokumentasi teknis'),
+        t('Stakeholder coordination', 'Koordinasi pemangku kepentingan'),
+        'Mentoring',
+        t('Problem-solving', 'Pemecahan masalah'),
+        t('Teamwork', 'Kerja sama tim'),
+        t('Project planning', 'Perencanaan proyek'),
+      ],
+    },
   ]
 
-  const filteredGroups = activeTab === 'all' 
-    ? skillGroups 
-    : skillGroups.filter(g => g.id === activeTab)
+  const visibleGroups =
+    activeTab === 'all' ? skillGroups : skillGroups.filter((g) => g.id === activeTab)
 
   return (
-    <section id="skills" className="py-24 bg-[#050505] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-zinc-400 text-xs font-mono mb-4">
-            <span>CORE CAPABILITIES</span>
+    <section id="skills" className="py-16 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+              {t('02 / Technical Skills', '02 / Keahlian Teknis')}
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-1">
+              {t('Complete Tech Stack', 'Keahlian & Teknologi')}
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Technical Skills & Domains
-          </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">
-            Comprehensive skill set refined through academic rigor, government systems, and production software solutions.
-          </p>
-        </motion.div>
 
-        {/* Filter Navigation */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {[
-            { id: 'all', label: 'All Disciplines' },
-            { id: 'ai', label: 'AI & Data Science' },
-            { id: 'fullstack', label: 'Full Stack & Software' },
-            { id: 'database', label: 'Database Engineering' },
-            { id: 'security', label: 'Security & Infra' },
-            { id: 'professional', label: 'Professional' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-white text-black font-semibold shadow-[0_0_20px_rgba(255,255,255,0.15)]'
-                  : 'bg-white/[0.03] text-zinc-400 border border-white/10 hover:text-white hover:border-white/20'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          <div className="inline-flex flex-wrap gap-1.5">
+            {[
+              { id: 'all', label: t('All', 'Semua') },
+              { id: 'programming', label: t('Programming', 'Pemrograman') },
+              { id: 'database', label: 'Database' },
+              { id: 'ai', label: 'AI' },
+              { id: 'security', label: t('Security', 'Keamanan') },
+              { id: 'professional', label: t('Professional', 'Profesional') },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Skill Groups Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredGroups.map((group, groupIdx) => (
+        <div className="grid md:grid-cols-2 gap-4">
+          {visibleGroups.map((group, idx) => (
             <motion.div
               key={group.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "100px" }}
-              transition={{ duration: 0.4, delay: (groupIdx % 3) * 0.1 }}
-              className="p-7 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md hover:border-white/25 transition-all duration-300 flex flex-col justify-between group"
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: (idx % 2) * 0.05 }}
+              className={group.spanTwo && activeTab === 'all' ? 'md:col-span-2' : ''}
             >
-              <div>
-                <div className="flex items-center space-x-3.5 mb-4">
-                  <div className="p-3 rounded-2xl bg-white/[0.05] border border-white/10 text-white group-hover:scale-105 transition-transform">
-                    <group.icon className="w-6 h-6" />
+              <SpatialCard className="p-5 h-full flex flex-col gap-4" tiltStrength={3}>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-white/[0.05] border border-white/10 text-white">
+                      <group.icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-white">{group.title}</h3>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white leading-snug">
-                      {group.title}
-                    </h3>
-                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500">
+                    {group.items.length}
+                  </span>
                 </div>
 
-                <p className="text-xs text-zinc-400 mb-6 leading-relaxed">
-                  {group.description}
-                </p>
-
-                {/* Skill Chips */}
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill, sIdx) => (
+                <div className="flex flex-wrap gap-1.5">
+                  {group.items.map((tech) => (
                     <span
-                      key={sIdx}
-                      className="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-mono text-zinc-300 hover:border-white/30 hover:text-white transition-colors"
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.07] text-[11px] font-mono text-zinc-300"
                     >
-                      <span className="w-1 h-1 rounded-full bg-white/40 mr-2" />
-                      {skill}
+                      {tech}
                     </span>
                   ))}
                 </div>
-              </div>
+              </SpatialCard>
             </motion.div>
           ))}
         </div>
@@ -209,4 +189,4 @@ const SkillsSection = () => {
   )
 }
 
-export default SkillsSection 
+export default SkillsSection

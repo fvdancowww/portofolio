@@ -2,375 +2,394 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
-import { Calendar, MapPin, Building2, Briefcase, Users, Award, ExternalLink, ChevronRight } from 'lucide-react'
+import { Award, ExternalLink, MapPin } from 'lucide-react'
+import SpatialCard from './SpatialCard'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 const ExperienceSection = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const [activeCategory, setActiveCategory] = useState<'professional' | 'organization' | 'awards'>('professional')
+  const { t } = useLanguage()
+  const [tab, setTab] = useState<'work' | 'leadership' | 'awards'>('work')
 
   const professionalExperiences = [
     {
-      title: 'Regional Officer',
+      title: t('Logistic & Administrative Admin', 'Admin Logistik & Administrasi'),
+      company: 'PT Borwita Citra Prima',
+      location: t('Parepare, Indonesia · On-site', 'Parepare, Indonesia · On-site'),
+      period: 'Apr – Sep 2026',
+      points: [
+        t(
+          'Entered and updated logistics and administrative data accurately to maintain organized and up-to-date records.',
+          'Menginput dan memperbarui data logistik serta administrasi secara akurat untuk menjaga arsip tetap rapi dan terkini.'
+        ),
+        t(
+          'Validated data by cross-checking documents, shipment details, and system records to ensure accuracy and completeness.',
+          'Memvalidasi data melalui pengecekan silang dokumen, detail pengiriman, dan catatan sistem untuk memastikan akurasi serta kelengkapan.'
+        ),
+        t(
+          'Monitored and maintained data records, identified discrepancies, and coordinated corrections to support smooth logistics operations.',
+          'Memantau dan memelihara catatan data, mengidentifikasi ketidaksesuaian, serta mengoordinasikan perbaikan guna mendukung kelancaran operasional logistik.'
+        ),
+      ],
+    },
+    {
+      title: t('Project Management', 'Manajemen Proyek'),
+      company: 'Mahreen Indonesia',
+      location: 'Online',
+      period: 'May – Aug 2026',
+      points: [
+        t(
+          'Managed two divisions, Web Development and Digital Marketing & Branding, by coordinating tasks, timelines, and team deliverables.',
+          'Mengelola dua divisi, Web Development dan Digital Marketing & Branding, dengan mengoordinasikan tugas, lini masa, serta capaian tim.'
+        ),
+        t(
+          'Planned and monitored project progress to ensure web development and digital marketing activities aligned with project goals.',
+          'Merencanakan dan memantau progres proyek agar aktivitas pengembangan web dan pemasaran digital selaras dengan target proyek.'
+        ),
+        t(
+          'Coordinated cross-functional teams, tracked deliverables, and resolved project issues to support timely and effective execution.',
+          'Mengoordinasikan tim lintas fungsi, melacak deliverables, dan menyelesaikan kendala proyek untuk memastikan eksekusi tepat waktu dan efektif.'
+        ),
+      ],
+    },
+    {
+      title: t('Data Entry & Monitoring', 'Entri & Pemantauan Data'),
+      company: 'BULOG',
+      location: t('Parepare, Indonesia · On-site', 'Parepare, Indonesia · On-site'),
+      period: 'Apr – Jun 2026',
+      points: [
+        t(
+          'Entered and updated operational data accurately to maintain complete and organized records.',
+          'Menginput dan memperbarui data operasional secara akurat untuk menjaga kelengkapan serta kerapian catatan.'
+        ),
+        t(
+          'Monitored data and transaction updates to ensure information remained accurate, consistent, and up to date.',
+          'Memantau pembaruan data dan transaksi guna memastikan informasi tetap akurat, konsisten, dan mutakhir.'
+        ),
+        t(
+          'Verified and reported data discrepancies to support reliable monitoring and smooth administrative operations.',
+          'Memverifikasi dan melaporkan ketidaksesuaian data untuk mendukung pemantauan yang andal serta kelancaran administrasi.'
+        ),
+      ],
+    },
+    {
+      title: t('Regional Officer', 'Regional Officer'),
       company: 'Wo-Men In Tech Security',
-      location: 'Hybrid',
-      period: 'Jan - Apr 2026',
-      type: 'Cybersecurity & Community',
+      location: t('Hybrid', 'Hybrid'),
+      period: 'Jan – Apr 2026',
       points: [
-        'Planned and executed community cybersecurity initiatives, including Cybercast, Cybercafe, and Cybertrip, by aligning program goals with participant needs and available operational resources.',
-        'Created strategic roadmaps, execution timelines, project proposals, and data-driven activity reports to keep programs structured, measurable, and outcome-oriented.',
-        'Coordinated communication and delivery across cross-functional and multi-organizational stakeholders while maintaining cost-conscious execution.'
-      ]
+        t(
+          'Planned and executed community cybersecurity initiatives, including Cybercast, Cybercafe, and Cybertrip, by aligning program goals with participant needs and available operational resources.',
+          'Merencanakan dan menjalankan inisiatif keamanan siber komunitas seperti Cybercast, Cybercafe, dan Cybertrip dengan menyelaraskan tujuan program, kebutuhan peserta, dan sumber daya operasional.'
+        ),
+        t(
+          'Created strategic roadmaps, execution timelines, project proposals, and data-driven activity reports to keep programs structured, measurable, and outcome-oriented.',
+          'Menyusun peta jalan strategis, jadwal eksekusi, proposal proyek, serta laporan kegiatan berbasis data agar program terstruktur dan terukur.'
+        ),
+        t(
+          'Coordinated communication and delivery across cross-functional and multi-organizational stakeholders while maintaining cost-conscious execution.',
+          'Mengoordinasikan komunikasi dan pelaksanaan lintas tim serta antarorganisasi dengan tetap menjaga efisiensi biaya.'
+        ),
+      ],
     },
     {
-      title: 'Teaching Assistant - Database Management Systems',
+      title: t(
+        'Teaching Assistant - Database Management Systems',
+        'Asisten Dosen - Sistem Manajemen Basis Data'
+      ),
       company: 'Institut Teknologi Bacharuddin Jusuf Habibie',
-      location: 'Parepare, Indonesia (On-site)',
-      period: 'Oct 2025 - Jan 2026',
-      type: 'Academic Instruction',
+      location: t('Parepare, Indonesia · On-site', 'Parepare, Indonesia · On-site'),
+      period: 'Oct 2025 – Jan 2026',
       points: [
-        'Delivered practical sessions on relational database design, ERD development, normalization, and SQL concepts covering DDL, DML, and DCL.',
-        'Mentored students in developing and optimizing final database projects based on real-world case studies, including complex queries, indexing, and transaction management.',
-        'Evaluated assignments and practical examinations objectively and provided actionable technical feedback.'
-      ]
+        t(
+          'Delivered practical sessions on relational database design, ERD development, normalization, and SQL concepts covering DDL, DML, and DCL.',
+          'Menyampaikan sesi praktikum desain basis data relasional, pembuatan ERD, normalisasi, serta konsep SQL meliputi DDL, DML, dan DCL.'
+        ),
+        t(
+          'Mentored students in developing and optimizing final database projects based on real-world case studies, including complex queries, indexing, and transaction management.',
+          'Membimbing mahasiswa dalam merancang dan mengoptimalkan proyek akhir basis data berbasis studi kasus nyata, termasuk kueri kompleks, indexing, dan manajemen transaksi.'
+        ),
+        t(
+          'Evaluated assignments and practical examinations objectively and provided actionable technical feedback.',
+          'Mengevaluasi tugas dan ujian praktikum secara objektif serta memberikan umpan balik teknis yang aplikatif.'
+        ),
+      ],
     },
     {
-      title: 'Lead Database Engineer & Backend Developer',
+      title: t(
+        'Lead Database Engineer & Backend Developer',
+        'Lead Database Engineer & Backend Developer'
+      ),
       company: 'BAPPEDA Parepare',
-      location: 'Parepare, Indonesia (On-site)',
-      period: 'Mar - Oct 2025',
-      type: 'Government Enterprise System',
+      location: t('Parepare, Indonesia · On-site', 'Parepare, Indonesia · On-site'),
+      period: 'Mar – Oct 2025',
       points: [
-        'Led the design and optimization of scalable relational database schemas for a regional development monitoring system, translating program, budget, and quarterly realization workflows into normalized MySQL data models.',
-        'Implemented Laravel migrations, seeders, Eloquent models, version management, validation rules, and data integrity controls for reliable application workflows.',
-        'Improved database reliability and performance through indexing, normalization, caching strategies, and MySQL query tuning.',
-        'Collaborated with backend, frontend, and business analyst teams and produced technical documentation, including ERDs, data dictionaries, and backup and recovery procedures.'
-      ]
+        t(
+          'Led the design and optimization of scalable relational database schemas for a regional development monitoring system, translating program, budget, and quarterly realization workflows into normalized MySQL data models.',
+          'Memimpin perancangan dan optimasi skema basis data relasional yang skalabel untuk sistem pemantauan pembangunan daerah dari alur program, anggaran, hingga realisasi triwulan ke model data MySQL ternormalisasi.'
+        ),
+        t(
+          'Implemented Laravel migrations, seeders, Eloquent models, version management, validation rules, and data integrity controls for reliable application workflows.',
+          'Mengimplementasikan migrasi Laravel, seeder, model Eloquent, manajemen versi, aturan validasi, dan kontrol integritas data untuk alur aplikasi yang andal.'
+        ),
+        t(
+          'Improved database reliability and performance through indexing, normalization, caching strategies, and MySQL query tuning.',
+          'Meningkatkan keandalan dan performa basis data melalui indexing, normalisasi, strategi caching, dan tuning kueri MySQL.'
+        ),
+        t(
+          'Collaborated with backend, frontend, and business analyst teams and produced technical documentation, including ERDs, data dictionaries, and backup and recovery procedures.',
+          'Berkolaborasi dengan tim backend, frontend, dan analis bisnis serta menyusun dokumentasi teknis termasuk ERD, kamus data, dan prosedur backup serta pemulihan.'
+        ),
+      ],
     },
     {
-      title: 'Web Programming Laboratory Assistant',
+      title: t(
+        'Web Programming Laboratory Assistant',
+        'Asisten Laboratorium Pemrograman Web'
+      ),
       company: 'Institut Teknologi Bacharuddin Jusuf Habibie',
-      location: 'Parepare, Indonesia (On-site)',
-      period: 'Apr - Jun 2025',
-      type: 'Academic Instruction',
+      location: t('Parepare, Indonesia · On-site', 'Parepare, Indonesia · On-site'),
+      period: 'Apr – Jun 2025',
       points: [
-        'Guided Computer Science students through hands-on front-end and back-end development using PHP Native, Laravel, CodeIgniter, JavaScript, and MySQL.',
-        'Provided technical mentoring and troubleshooting for web application architecture, database integration, and system functionality.',
-        'Worked with lecturers and laboratory teams to support effective practical sessions and successful final project delivery.'
-      ]
-    }
+        t(
+          'Guided Computer Science students through hands-on front-end and back-end development using PHP Native, Laravel, CodeIgniter, JavaScript, and MySQL.',
+          'Membimbing mahasiswa Ilmu Komputer dalam pengembangan front-end dan back-end menggunakan PHP Native, Laravel, CodeIgniter, JavaScript, dan MySQL.'
+        ),
+        t(
+          'Provided technical mentoring and troubleshooting for web application architecture, database integration, and system functionality.',
+          'Memberikan pendampingan teknis dan troubleshooting untuk arsitektur aplikasi web, integrasi basis data, dan fungsionalitas sistem.'
+        ),
+        t(
+          'Worked with lecturers and laboratory teams to support effective practical sessions and successful final project delivery.',
+          'Bekerja sama dengan dosen dan tim laboratorium untuk mendukung kelancaran sesi praktikum dan penyelesaian proyek akhir mahasiswa.'
+        ),
+      ],
+    },
   ]
 
-  const organizationalExperiences = [
+  const leadershipExperiences = [
     {
-      title: 'Chairman',
+      title: t('Chairman', 'Ketua Umum'),
       company: 'Habibie Community of English Enthusiast (HCEE)',
       location: 'Institut Teknologi BJ Habibie',
-      period: 'Jan - Dec 2024',
-      type: 'Leadership',
+      period: 'Jan – Dec 2024',
       points: [
-        'Led the community to enhance students’ English proficiency through workshops and speaking clubs.',
-        'Organized weekly structured training sessions focusing on communication, presentation, and language skill development.'
-      ]
+        t(
+          'Led weekly workshops and speaking clubs to elevate technical English and presentation fluency across campus.',
+          'Memimpin lokakarya mingguan dan klub berbicara untuk meningkatkan kemampuan bahasa Inggris teknis serta presentasi mahasiswa.'
+        ),
+      ],
     },
     {
-      title: 'Research & Development Division Member',
+      title: t('R&D Division Member', 'Anggota Divisi R&D'),
       company: 'Habibie Coding Club (HCC)',
       location: 'Institut Teknologi BJ Habibie',
-      period: 'Jan - Dec 2024',
-      type: 'Technical Community',
+      period: 'Jan – Dec 2024',
       points: [
-        'Conducted weekly training sessions on web development fundamentals and frameworks for campus peers.',
-        'Contributed to internal campus-based software engineering and open web development projects.'
-      ]
+        t(
+          'Facilitated weekly web engineering trainings and contributed to internal campus software builds.',
+          'Memfasilitasi pelatihan rekayasa web mingguan dan berkontribusi dalam pengembangan perangkat lunak internal kampus.'
+        ),
+      ],
     },
     {
       title: 'Liaison Officer (LO)',
-      company: 'PKKMB (Orientation Committee)',
+      company: t('PKKMB Orientation Committee · ITH', 'Panitia Orientasi PKKMB · ITH'),
       location: 'Institut Teknologi BJ Habibie',
       period: 'Sep 2024',
-      type: 'Event Committee',
       points: [
-        'Acted as primary liaison and mentor for incoming students of the 2024 cohort.',
-        'Ensured seamless coordination, orientation briefing, and execution of the campus-wide student induction program.'
-      ]
+        t(
+          'Mentored incoming 2024 cohort and coordinated campus-wide student induction operations.',
+          'Membimbing mahasiswa baru angkatan 2024 dan mengoordinasikan pelaksanaan orientasi tingkat kampus.'
+        ),
+      ],
     },
     {
-      title: 'President',
-      company: 'Badan Eksekutif Mahasiswa (BEM)',
+      title: t('President', 'Presiden Mahasiswa'),
+      company: 'Badan Eksekutif Mahasiswa (BEM) · ITH',
       location: 'Institut Teknologi BJ Habibie',
-      period: 'Jan - Dec 2023',
-      type: 'Executive Leadership',
+      period: 'Jan – Dec 2023',
       points: [
-        'Elected to lead the supreme student executive organization at the institute level with 20 executive cabinet members.',
-        'Coordinated, planned, and successfully executed large-scale institutional student programs, inter-university collaborations, and institutional governance.'
-      ]
-    }
+        t(
+          'Elected to lead a 20-member executive cabinet overseeing institute-level programs and inter-university collaborations.',
+          'Terpilih memimpin kabinet eksekutif beranggotakan 20 pengurus dalam program tingkat institusi dan kolaborasi antaruniversitas.'
+        ),
+      ],
+    },
   ]
 
   const awards = [
     {
-      title: '1st Place — 3D Packaging Design Competition',
-      year: '2025',
-      category: 'Design & Engineering',
-      link: 'https://drive.google.com/file/d/1g5j51tF7lvXPwHp7XaehM8fyNXqCXhN5/view?usp=sharing'
+      title: t(
+        'Best Graduate at the Institute Level',
+        'Lulusan Terbaik Tingkat Institusi'
+      ),
+      year: '2026',
+      category: t('Academic Honor · GPA 3.84', 'Penghargaan Akademik · IPK 3.84'),
+      link: '',
     },
     {
-      title: 'Finalist — Line Follower Robot Competition',
+      title: t('1st Place — 3D Packaging Design Competition', 'Juara 1 — Kompetisi Desain Kemasan 3D'),
       year: '2025',
-      category: 'Robotics & Embedded Systems',
-      link: 'https://drive.google.com/file/d/1fdqxuoLgz7czhaO-WwrFEUmP8-XhGPbf/view?usp=sharing'
+      category: t('Design & Engineering', 'Desain & Rekayasa'),
+      link: 'https://drive.google.com/file/d/1g5j51tF7lvXPwHp7XaehM8fyNXqCXhN5/view?usp=sharing',
     },
     {
-      title: '2nd Place — Digital Poster Competition (PRESIA)',
+      title: t('Finalist — Line Follower Robot Competition', 'Finalis — Kompetisi Robot Line Follower'),
+      year: '2025',
+      category: t('Robotics & Embedded', 'Robotika & Embedded'),
+      link: 'https://drive.google.com/file/d/1fdqxuoLgz7czhaO-WwrFEUmP8-XhGPbf/view?usp=sharing',
+    },
+    {
+      title: t('2nd Place — Digital Poster Competition (PRESIA)', 'Juara 2 — Kompetisi Poster Digital (PRESIA)'),
       year: '2024',
-      category: 'Digital Creative Media',
-      link: 'https://drive.google.com/file/d/1UzlwsSydoxpNpbBULklFgPEs2I3_YIU-/view?usp=sharing'
+      category: t('Creative Media', 'Media Kreatif'),
+      link: 'https://drive.google.com/file/d/1UzlwsSydoxpNpbBULklFgPEs2I3_YIU-/view?usp=sharing',
     },
     {
-      title: '2nd Place — Digital Poster Competition (PRESIA)',
+      title: t('2nd Place — Digital Poster Competition (PRESIA)', 'Juara 2 — Kompetisi Poster Digital (PRESIA)'),
       year: '2023',
-      category: 'Digital Creative Media',
-      link: 'https://drive.google.com/file/d/1B8BOdDe5I_ALThLrl1XHwyA2CVit9fMQ/view?usp=sharing'
+      category: t('Creative Media', 'Media Kreatif'),
+      link: 'https://drive.google.com/file/d/1B8BOdDe5I_ALThLrl1XHwyA2CVit9fMQ/view?usp=sharing',
     },
     {
-      title: '3rd Place (Honorable Mention) — Student Pantun Creation (PRESIA)',
+      title: t('3rd Place — Student Pantun Creation (PRESIA)', 'Juara 3 — Cipta Pantun Mahasiswa (PRESIA)'),
       year: '2023',
-      category: 'Literature & Creative Arts',
-      link: 'https://drive.google.com/file/d/1V5-9NLvFGigP8o25-ISNGWmj-bxIOmMO/view?usp=sharing'
+      category: t('Literature', 'Sastra'),
+      link: 'https://drive.google.com/file/d/1V5-9NLvFGigP8o25-ISNGWmj-bxIOmMO/view?usp=sharing',
     },
     {
-      title: 'Gold Medal — Mathematics, National Student Competition (KSMI)',
+      title: t('Gold Medal — Mathematics (KSMI National)', 'Medali Emas — Matematika (KSMI Nasional)'),
       year: '2023',
-      category: 'National Academic Competition',
-      link: 'https://drive.google.com/file/d/19gJoZqnJ8yorEifIs9t-sicgXb1OTM4b/view?usp=sharing'
+      category: t('National Competition', 'Kompetisi Nasional'),
+      link: 'https://drive.google.com/file/d/19gJoZqnJ8yorEifIs9t-sicgXb1OTM4b/view?usp=sharing',
     },
     {
-      title: 'Gold Medal — Geography, National Student Competition (KSMI)',
+      title: t('Gold Medal — Geography (KSMI National)', 'Medali Emas — Geografi (KSMI Nasional)'),
       year: '2023',
-      category: 'National Academic Competition',
-      link: 'https://drive.google.com/file/d/14J_metYg65h5K92_QzrrOJMhEkMCuIGx/view?usp=sharing'
+      category: t('National Competition', 'Kompetisi Nasional'),
+      link: 'https://drive.google.com/file/d/14J_metYg65h5K92_QzrrOJMhEkMCuIGx/view?usp=sharing',
     },
     {
-      title: 'Bronze Medal — Physics, National Student Competition (KSMI)',
+      title: t('Bronze Medal — Physics (KSMI National)', 'Medali Perunggu — Fisika (KSMI Nasional)'),
       year: '2023',
-      category: 'National Academic Competition',
-      link: 'https://drive.google.com/file/d/15-YCZUeNtqor-q8tlLTjdi4iX2i8MJqB/view?usp=sharing'
-    }
+      category: t('National Competition', 'Kompetisi Nasional'),
+      link: 'https://drive.google.com/file/d/15-YCZUeNtqor-q8tlLTjdi4iX2i8MJqB/view?usp=sharing',
+    },
   ]
 
   return (
-    <section id="experience" className="py-24 bg-[#070707] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-zinc-400 text-xs font-mono mb-4">
-            <span>TRACK RECORD</span>
+    <section id="experience" className="py-20 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+              {t('03 / Track Record', '03 / Rekam Jejak')}
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mt-1">
+              {t('Experience & Honors', 'Pengalaman & Penghargaan')}
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Experience & Achievements
-          </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">
-            Demonstrated impact across engineering leadership, software delivery, and competitive achievements.
-          </p>
-        </motion.div>
 
-        {/* Tab Selection */}
-        <div className="flex justify-center mb-14">
-          <div className="inline-flex p-1.5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
-            <button
-              onClick={() => setActiveCategory('professional')}
-              className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                activeCategory === 'professional'
-                  ? 'bg-white text-black font-semibold shadow-lg shadow-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              <Briefcase className="w-4 h-4" />
-              <span>Professional Experience</span>
-            </button>
-            <button
-              onClick={() => setActiveCategory('organization')}
-              className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                activeCategory === 'organization'
-                  ? 'bg-white text-black font-semibold shadow-lg shadow-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Leadership & Org</span>
-            </button>
-            <button
-              onClick={() => setActiveCategory('awards')}
-              className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                activeCategory === 'awards'
-                  ? 'bg-white text-black font-semibold shadow-lg shadow-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              <Award className="w-4 h-4" />
-              <span>Awards & Honors</span>
-            </button>
+          <div className="inline-flex p-1 rounded-xl bg-white/[0.03] border border-white/10 self-start">
+            {[
+              { id: 'work', label: t(`Experience (${professionalExperiences.length})`, `Pengalaman (${professionalExperiences.length})`) },
+              { id: 'leadership', label: t(`Leadership (${leadershipExperiences.length})`, `Organisasi (${leadershipExperiences.length})`) },
+              { id: 'awards', label: t(`Honors (${awards.length})`, `Prestasi (${awards.length})`) },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setTab(item.id as typeof tab)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  tab === item.id
+                    ? 'bg-white text-black font-semibold'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Professional Experience Tab */}
-        {activeCategory === 'professional' && (
+        {(tab === 'work' || tab === 'leadership') && (
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            key={tab}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-6 max-w-4xl mx-auto"
+            transition={{ duration: 0.25 }}
+            className="space-y-4"
           >
-            {professionalExperiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className="p-7 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md hover:border-white/25 transition-all duration-300 group"
-              >
+            {(tab === 'work' ? professionalExperiences : leadershipExperiences).map((item, idx) => (
+              <SpatialCard key={idx} className="p-6" tiltStrength={2}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-zinc-200 transition-colors">
-                      {exp.title}
+                    <h3 className="text-base font-semibold text-white leading-snug">
+                      {item.title}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400 mt-1">
-                      <span className="flex items-center gap-1 text-zinc-300">
-                        <Building2 className="w-3.5 h-3.5 text-zinc-400" />
-                        {exp.company}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                        {exp.location}
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs mt-1">
+                      <span className="font-mono text-indigo-300/90">{item.company}</span>
+                      <span className="text-zinc-600">·</span>
+                      <span className="inline-flex items-center gap-1 text-zinc-400">
+                        <MapPin className="w-3 h-3" />
+                        {item.location}
                       </span>
                     </div>
                   </div>
-                  <div className="flex flex-wrap sm:flex-col items-start sm:items-end gap-1.5 flex-shrink-0">
-                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white font-mono text-[11px]">
-                      {exp.period}
-                    </span>
-                    <span className="text-[11px] text-zinc-500 font-mono">
-                      {exp.type}
-                    </span>
-                  </div>
+                  <span className="self-start sm:self-center shrink-0 text-[11px] font-mono text-zinc-300 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                    {item.period}
+                  </span>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-white/5 space-y-2.5">
-                  {exp.points.map((point, pIdx) => (
-                    <div key={pIdx} className="flex items-start text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                      <ChevronRight className="w-4 h-4 text-white/50 mr-2 flex-shrink-0 mt-0.5" />
+                <ul className="pt-3 border-t border-white/[0.06] space-y-2">
+                  {item.points.map((point, pIdx) => (
+                    <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      <span className="w-1 h-1 rounded-full bg-indigo-400/70 mt-2 shrink-0" />
                       <span>{point}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </SpatialCard>
             ))}
           </motion.div>
         )}
 
-        {/* Organizational Experience Tab */}
-        {activeCategory === 'organization' && (
+        {tab === 'awards' && (
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            key="awards"
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="space-y-6 max-w-4xl mx-auto"
-          >
-            {organizationalExperiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className="p-7 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md hover:border-white/25 transition-all duration-300 group"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                  <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-zinc-200 transition-colors">
-                      {exp.title}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400 mt-1">
-                      <span className="flex items-center gap-1 text-zinc-300">
-                        <Building2 className="w-3.5 h-3.5 text-zinc-400" />
-                        {exp.company}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                        {exp.location}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex sm:flex-col items-start sm:items-end gap-1.5 flex-shrink-0">
-                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white font-mono text-[11px]">
-                      {exp.period}
-                    </span>
-                    <span className="text-[11px] text-zinc-500 font-mono">
-                      {exp.type}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-4 border-t border-white/5 space-y-2.5">
-                  {exp.points.map((point, pIdx) => (
-                    <div key={pIdx} className="flex items-start text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                      <ChevronRight className="w-4 h-4 text-white/50 mr-2 flex-shrink-0 mt-0.5" />
-                      <span>{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        )}
-
-        {/* Awards Tab */}
-        {activeCategory === 'awards' && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto"
+            transition={{ duration: 0.25 }}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             {awards.map((award, idx) => (
-              <div
+              <SpatialCard
                 key={idx}
-                className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md hover:border-white/25 transition-all duration-300 flex flex-col justify-between group"
+                className={`p-5 flex flex-col justify-between gap-4 ${
+                  idx === 0 ? 'border-indigo-400/25 bg-indigo-500/[0.04]' : ''
+                }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-white text-[11px] font-mono">
-                      {award.year}
-                    </span>
-                    <span className="text-[11px] text-zinc-500 font-mono">
-                      {award.category}
-                    </span>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-2">
+                    <span>{award.category}</span>
+                    <span className="text-zinc-300">{award.year}</span>
                   </div>
-                  <h4 className="text-sm font-semibold text-white group-hover:text-zinc-200 transition-colors leading-snug">
+                  <h3 className="text-sm font-semibold text-white leading-snug">
                     {award.title}
-                  </h4>
+                  </h3>
                 </div>
-
                 {award.link && (
-                  <div className="mt-5 pt-3 border-t border-white/5">
-                    <a
-                      href={award.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-xs text-zinc-400 hover:text-white transition-colors"
-                    >
-                      <Award className="w-3.5 h-3.5 mr-1.5 text-white" />
-                      <span>Verify Credential</span>
-                      <ExternalLink className="w-3 h-3 ml-1" />
-                    </a>
-                  </div>
+                  <a
+                    href={award.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    <span>{t('Verify', 'Verifikasi')}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 )}
-              </div>
+              </SpatialCard>
             ))}
           </motion.div>
         )}
@@ -379,4 +398,4 @@ const ExperienceSection = () => {
   )
 }
 
-export default ExperienceSection 
+export default ExperienceSection
